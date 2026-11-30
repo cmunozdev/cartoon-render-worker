@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libglib2.0-0 libexpat1 libpango-1.0-0 libcairo2 libxss1 \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /opt/projects/bridge
+WORKDIR /opt/projects/fabula
 
 # deps first: layer cache survives src edits
 COPY app/package.json app/package-lock.json ./
@@ -26,13 +26,17 @@ COPY app/src ./src
 COPY app/public ./public
 COPY app/scripts ./scripts
 COPY app/README.md ./README.md
+COPY app/audio ./audio
+
+# the worker addresses this app by project name 'fabula'; keep 'bridge' working for old jobs
+RUN ln -s /opt/projects/fabula /opt/projects/bridge
 
 # Bake the matching Chrome Headless Shell into the image (runtime has no network).
 # Remotion picks its download dir from the *cwd*: run the ensure step from /opt/worker,
 # which is also the runtime cwd, so the browser is found locally with zero network.
 RUN mkdir -p /opt/worker
 WORKDIR /opt/worker
-RUN node -e "const { ensureBrowser } = require('/opt/projects/bridge/node_modules/@remotion/renderer'); ensureBrowser({ logLevel: 'info' }).then((b) => { require('fs').writeFileSync('/opt/worker/chrome-path.txt', b.path); console.log('browser ready:', b.path); })"
+RUN node -e "const { ensureBrowser } = require('/opt/projects/fabula/node_modules/@remotion/renderer'); ensureBrowser({ logLevel: 'info' }).then((b) => { require('fs').writeFileSync('/opt/worker/chrome-path.txt', b.path); console.log('browser ready:', b.path); })"
 
 COPY server.mjs /opt/worker/server.mjs
 
@@ -44,7 +48,7 @@ ENV NODE_ENV=production \
     TMP=/data/tmp/tmp \
     TMPDIR=/data/tmp/tmp \
     PROJECTS_ROOT=/opt/projects \
-    APP_DIR=/opt/projects/bridge \
+    APP_DIR=/opt/projects/fabula \
     REMOTION_GL=swangle \
     RENDER_CONCURRENCY=1 \
     RENDER_QUEUE_CONCURRENCY=1

@@ -269,7 +269,9 @@ function entryPointFor(projectDir) {
 function listProjects() {
   let dirs = [];
   try {
-    dirs = fs.readdirSync(PROJECTS_ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+    dirs = fs.readdirSync(PROJECTS_ROOT, { withFileTypes: true })
+      .filter((d) => d.isDirectory() || (d.isSymbolicLink() && fs.statSync(path.join(PROJECTS_ROOT, d.name)).isDirectory()))
+      .map((d) => d.name);
   } catch {}
   return dirs.map((name) => {
     const dir = path.join(PROJECTS_ROOT, name);
