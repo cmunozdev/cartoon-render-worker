@@ -63,3 +63,14 @@ app/              copy of the Remotion app (src, public, scripts, package files)
 ```
 
 Outputs, bundles and job metadata live under `$DATA_DIR` (`out/`, `bundles/`, `work/`, `tmp/`).
+
+## Measured on the VPS (18 cores, SwiftShader, `RENDER_CONCURRENCY=1`)
+
+| job | frames | per frame |
+|---|---|---|
+| `BridgeShort` @ scale 0.5 (540x960) | 150 | **3.84 s** |
+| `BridgeShort` @ scale 1 (1080x1920) | 12 | **4.09 s** |
+
+Cost is dominated by per-frame three.js work, not pixel fill, so the two are close:
+2025 frames ≈ **2.2–2.3 h** single-threaded. Raising `RENDER_CONCURRENCY` (e.g. 4–6 on
+18 cores) is the lever if that is too slow.

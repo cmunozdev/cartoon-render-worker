@@ -299,7 +299,9 @@ async function ensureBundle(job, projectDir) {
     outDir: staging,
     publicDir: fs.existsSync(publicDir) ? publicDir : null,
     onProgress: (p) => {
-      job.progress = { stage: "bundling", percent: Math.round(p * 5) };
+      // bundle() reports either 0..1 or 0..100 depending on the phase; clamp to the 0-5% band.
+      const ratio = p <= 1 ? p : p / 100;
+      job.progress = { stage: "bundling", percent: Math.max(0, Math.min(5, Math.round(ratio * 5))) };
     },
   });
   await fsp.rm(target, { recursive: true, force: true });
