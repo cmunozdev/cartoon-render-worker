@@ -1,0 +1,52 @@
+# cartoon-render-worker
+# Remotion (three.js / WebGL) render worker for the cartoon-shorts app.
+# Chrome Headless Shell and the Remotion compositor are baked in at build time:
+# the container needs no network at runtime.
+FROM node:22-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# ffmpeg + the shared libraries Chromium (headless shell) and SwiftShader need.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ffmpeg ca-certificates fonts-liberation \
+      libnss3 libnspr4 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+      libcups2 libdrm2 libgbm1 libasound2 libx11-6 libxcb1 libxcomposite1 \
+      libxdamage1 libxext6 libxfixes3 libxrandr2 libxkbcommon0 libxshmfence1 \
+      libglib2.0-0 libexpat1 libpango-1.0-0 libcairo2 libxss1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/projects/bridge
+
+# deps first: layer cache survives src edits
+COPY app/package.json app/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+
+COPY app/tsconfig.json ./
+COPY app/src ./src
+COPY app/public ./public
+COPY app/scripts ./scripts
+COPY app/README.md ./README.md
+
+# Bake the matching Chrome Headless Shell into the image (runtime has no network).
+RUN node -e "import('@remotion/renderer').then(async (m) => { const b = await m.ensureBrowser({ logLevel: 'info' }); console.log('browser ready:', b.path); })"
+
+COPY server.mjs /opt/worker/server.mjs
+
+ENV NODE_ENV=production \
+    PORT=8788 \
+    HOST=0.0.0.0 \
+    DATA_DIR=/data/tmp \
+    TEMP=/data/tmp/tmp \
+    TMP=/data/tmp/tmp \
+    TMPDIR=/data/tmp/tmp \
+    PROJECTS_ROOT=/opt/projects \
+    APP_DIR=/opt/projects/bridge \
+    REMOTION_GL=swangle \
+    RENDER_CONCURRENCY=1 \
+    RENDER_QUEUE_CONCURRENCY=1
+
+RUN mkdir -p /data/tmp/tmp /data/tmp/out /data/tmp/bundles /data/tmp/work
+
+WORKDIR /opt/worker
+EXPOSE 8788
+CMD ["node", "/opt/worker/server.mjs"]

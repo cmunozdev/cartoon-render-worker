@@ -1,0 +1,8 @@
+node_modules/
+app/node_modules/
+app/out/
+app/tmp/
+app/.npm-cache/
+data/
+*.log
+.DS_Store
