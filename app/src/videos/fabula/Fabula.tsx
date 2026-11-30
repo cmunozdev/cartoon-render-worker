@@ -125,7 +125,7 @@ const serif: React.CSSProperties = { fontFamily: `"${FONT}", Georgia, serif`, co
 /** the spoken line, in a cream card at the foot of the frame */
 const Caption: React.FC<{ text: string; a: number }> = ({ text, a }) => (
   <div style={{ position: "absolute", left: 0, right: 0, bottom: 150, display: "flex", justifyContent: "center", opacity: a }}>
-    <div style={{ maxWidth: 920, background: "rgba(250,240,219,0.94)", border: "4px solid #2a1a1e", borderRadius: 20, padding: "14px 30px 16px",
+    <div style={{ maxWidth: 920, background: "#faf0db", border: "4px solid #2a1a1e", borderRadius: 20, padding: "14px 30px 16px",
       boxShadow: "0 8px 0 rgba(42,26,30,0.16)", textAlign: "center" }}>
       <span style={{ ...serif, fontSize: 54, lineHeight: 1.18, letterSpacing: 0.2 }}>{text}</span>
     </div>
@@ -142,7 +142,7 @@ const Moral: React.FC<{ t: number; a: number }> = ({ t, a }) => {
   ];
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 190, opacity: a }}>
-      <div style={{ width: 860, background: "rgba(250,240,219,0.95)", border: "5px solid #2a1a1e", borderRadius: 26, padding: "40px 44px 44px",
+      <div style={{ width: 860, background: "#faf0db", border: "5px solid #2a1a1e", borderRadius: 26, padding: "40px 44px 44px",
         boxShadow: "0 12px 0 rgba(42,26,30,0.18)", textAlign: "center" }}>
         {lines.map((l, i) => (
           <div key={i} style={{ ...serif, fontSize: l.big ? 60 : 54, lineHeight: 1.22, marginTop: l.big ? 0 : 10,
@@ -163,7 +163,7 @@ export const FabulaShort: React.FC = () => {
   const cue = CUES.find((c) => t >= c.s - 0.04 && t <= c.e + 0.16);
   const cueA = cue ? Math.min(1, (t - cue.s + 0.04) / 0.12, (cue.e + 0.16 - t) / 0.12) : 0;
   const moralIn = t >= MORAL[0].s - 0.25;
-  const moralA = Math.max(0, Math.min(1, (t - (MORAL[0].s - 0.25)) / 0.4, (TOTAL / fps - 0.1 - t) / 0.3));
+  const moralA = Math.max(0, Math.min(1, (t - (MORAL[0].s - 0.25)) / 0.4));
   if (!kit || !fontReady) return <AbsoluteFill style={{ background: "#cfe3f2" }} />;
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
