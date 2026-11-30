@@ -241,7 +241,12 @@ async function fingerprint(projectDir) {
   for (const f of files) {
     try {
       const st = await fsp.stat(f);
-      h.update(`${path.relative(projectDir, f)}:${st.size}:${Math.floor(st.mtimeMs)}\n`);
+      const rel = path.relative(projectDir, f);
+      h.update(`${rel}:${st.size}:`);
+      // Small sources are hashed by content so a rebuild (which resets mtimes) still hits the cache.
+      if (st.size <= 2_000_000) h.update(await fsp.readFile(f));
+      else h.update(String(Math.floor(st.mtimeMs)));
+      h.update("\n");
     } catch {}
   }
   return h.digest("hex").slice(0, 12);
