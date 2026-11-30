@@ -28,7 +28,11 @@ COPY app/scripts ./scripts
 COPY app/README.md ./README.md
 
 # Bake the matching Chrome Headless Shell into the image (runtime has no network).
-RUN node -e "import('@remotion/renderer').then(async (m) => { const b = await m.ensureBrowser({ logLevel: 'info' }); console.log('browser ready:', b.path); })"
+# Remotion picks its download dir from the *cwd*: run the ensure step from /opt/worker,
+# which is also the runtime cwd, so the browser is found locally with zero network.
+RUN mkdir -p /opt/worker
+WORKDIR /opt/worker
+RUN node -e "const { ensureBrowser } = require('/opt/projects/bridge/node_modules/@remotion/renderer'); ensureBrowser({ logLevel: 'info' }).then((b) => { require('fs').writeFileSync('/opt/worker/chrome-path.txt', b.path); console.log('browser ready:', b.path); })"
 
 COPY server.mjs /opt/worker/server.mjs
 

@@ -454,6 +454,16 @@ function pump() {
 
 let browserPath = null;
 async function resolveBrowser() {
+  if (!process.env.CHROME_PATH) {
+    try {
+      const baked = fs.readFileSync("/opt/worker/chrome-path.txt", "utf8").trim();
+      if (baked && fs.existsSync(baked)) {
+        browserPath = baked;
+        console.log(`[boot] browser (baked): ${browserPath}`);
+        return;
+      }
+    } catch {}
+  }
   if (CHROME_PATH) {
     browserPath = CHROME_PATH;
     console.log(`[boot] browser (CHROME_PATH): ${browserPath}`);
