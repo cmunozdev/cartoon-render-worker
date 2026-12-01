@@ -300,6 +300,7 @@ CHORDS = {
     "Dm7":   dict(root=50, tones=[62, 65, 69, 72]),
     "G7":    dict(root=55, tones=[67, 71, 74, 77]),
     "C/E":   dict(root=52, tones=[64, 67, 72, 76]),
+    "Cmaj7": dict(root=48, tones=[60, 64, 67, 71]),
     "Am/C":  dict(root=48, tones=[57, 60, 64, 69]),
     "G/B":   dict(root=59, tones=[67, 71, 74, 79]),
     "Em/G":  dict(root=55, tones=[64, 67, 71, 76]),
