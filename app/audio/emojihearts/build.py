@@ -136,31 +136,33 @@ def build_music(cues):
         t0 = b * BAR
         # soft vibes chord on the downbeat (warmth, no mud)
         for k, midi in enumerate(ch["tones"][1:]):
-            x = I.vibes(F(midi), vel=0.20, r=r, dur=1.5)
+            x = I.vibes(F(midi), vel=0.15, r=r, dur=1.5)
             place(m, pan(x, -0.10 + 0.10 * k), t0 + 0.005 * k, 1.0)
         # bass on 1 and 3
         for bt in (0, 2):
-            x = I.pluck(F(ch["root"] - 12), vel=0.52, r=r, dur=0.75, bright=0.22)
+            x = I.pluck(F(ch["root"] - 12), vel=0.42, r=r, dur=0.75, bright=0.22)
             place(m, pan(x, 0.0), t0 + bt * BEAT, 1.0)
         # ukulele-ish arpeggio on 8ths: root, 3rd, 5th, octave, 5th, 3rd, 5th, octave
         seq = [0, 1, 2, 3, 2, 1, 2, 3]
         for i in range(8):
             midi = ch["tones"][seq[i] % 4] + (12 if seq[i] >= 3 else 0)
-            x = I.pluck(F(midi), vel=0.30 if i % 2 == 0 else 0.24, r=r, dur=0.45, bright=0.62)
+            x = I.pluck(F(midi), vel=0.34 if i % 2 == 0 else 0.27, r=r, dur=0.45, bright=0.72)
             place(m, pan(x, -0.28), t0 + i * BEAT / 2, 1.0)
         # light kit: kick 1 & 3, brush 2 & 4, shaker on 8ths
         for bt in (0, 2):
-            place(m, kick(r, 0.42), t0 + bt * BEAT, 1.0)
+            place(m, kick(r, 0.34), t0 + bt * BEAT, 1.0)
         for bt in (1, 3):
-            x = I.brush(vel=0.16, r=r, dur=0.32)
+            x = I.brush(vel=0.12, r=r, dur=0.32)
             place(m, pan(x, 0.30), t0 + bt * BEAT, 1.0)
         for i in range(8):
-            x = I.brush(vel=0.055, r=r, dur=0.075, swish=True)
+            x = I.brush(vel=0.032, r=r, dur=0.075, swish=True)
             place(m, pan(x, 0.38), t0 + i * BEAT / 2 + 0.012, 1.0)
         cues.append((t0, f"bar {b + 1}: {name}"))
     # melody (music box) - the hook that makes it feel like a friendly guide
     for (b, bt, d, midi) in MEL:
-        x = I.musicbox(F(midi), vel=0.40, r=r, dur=1.35)
+        x = I.musicbox(F(midi), vel=0.62, r=r, dur=1.35)
+        g = I.glock(F(midi + 12), vel=0.10, r=r, dur=1.0)
+        place(m, pan(g, 0.20), b * BAR + bt * BEAT, 1.0)
         place(m, pan(x, 0.10), b * BAR + bt * BEAT, 1.0)
         cues.append((b * BAR + bt * BEAT, f"melody {midi}"))
     # a small room so the plucks sit in one space
