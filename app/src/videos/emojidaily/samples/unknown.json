@@ -1,0 +1,10 @@
+{
+  "hook": "¿Y este emoji qué significa?",
+  "emojiKey": "unicornio_fuego",
+  "cards": [
+    { "label": "INVENTADO", "text": "una clave que no existe cae en el genérico", "emojiKey": "corazon_rosa" },
+    { "label": "VÁLIDA", "text": "esta sí está en el catálogo", "emojiKey": "heart_green" },
+    { "label": "SIN CLAVE", "text": "sin emojiKey hereda el del gancho" }
+  ],
+  "durationInFrames": 420
+}

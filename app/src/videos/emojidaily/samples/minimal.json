@@ -1,0 +1,12 @@
+{
+  "hook": "Tres emojis que dicen más de lo que crees",
+  "emojiKey": "upside",
+  "accentColor": "#4a83d3",
+  "cards": [
+    { "label": "IRONÍA", "text": "cara al revés: todo bien, nada bien", "emojiKey": "upside" },
+    { "label": "CANSANCIO", "text": "calavera: me muero de risa o de sueño", "emojiKey": "skull" },
+    { "label": "ACTITUD", "text": "esmalte: lo dije y lo mantengo", "emojiKey": "nails" }
+  ],
+  "closing": "¿Cuál te delata?",
+  "durationInFrames": 360
+}

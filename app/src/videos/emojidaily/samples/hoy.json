@@ -1,0 +1,15 @@
+{
+  "hook": "Si te mandan una calavera,\nno te están amenazando.",
+  "emojiKey": "skull",
+  "accentColor": "#cfc2a4",
+  "cards": [
+    { "label": "DATO", "text": "Emojipedia: muerte figurada por risa, frustración o cariño", "emojiKey": "skull" },
+    { "label": "GENERACION Z", "text": "Desde 2020 dicen «me muero de risa»; el de llanto quedó viejo", "emojiKey": "skull" },
+    { "label": "NO ES LO MISMO", "text": "La de huesos cruzados sí es peligro: no las mezcles", "emojiKey": "skull" },
+    { "label": "DE BAJADA", "text": "En 2025 le está ganando la flor marchita", "emojiKey": "skull" }
+  ],
+  "closing": "¿Tú todavía mandas el de llanto?",
+  "durationInFrames": 641,
+  "cardStarts": [112, 270, 425, 534],
+  "closeStart": 611
+}

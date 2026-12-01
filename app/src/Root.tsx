@@ -10,6 +10,8 @@ import { EmojiRosaShort, EMOJIROSA_FRAMES } from "./videos/emojirona/EmojiRosaSh
 import { EmojiNegroShort, EMOJINEGRO_FRAMES } from "./videos/emojinegro/EmojiNegroShort";
 import { EmojiDicShort, EMOJIDIC_FRAMES } from "./videos/emojidic/EmojiDicShort";
 import { EmojiAmorShort, EMOJIARM_FRAMES } from "./videos/emojiarm/EmojiAmorShort";
+import { EmojiDailyShort, EMOJI_DAILY_FRAMES } from "./videos/emojidaily/EmojiDailyShort";
+import { EMOJI_DAILY_DEFAULT_PROPS, dailyDuration } from "./videos/emojidaily/props";
 
 /**
  * Compositions:
@@ -94,6 +96,21 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       width={1080}
       height={1920}
+    />
+    {/*
+      EmojiDailyShort - the only data-driven composition: hook, emojiKey, accentColor, cards[],
+      closing and durationInFrames come from inputProps. calculateMetadata makes the render length
+      follow the JSON, so the worker's POST /render needs no per-video build.
+    */}
+    <Composition
+      id="EmojiDailyShort"
+      component={EmojiDailyShort}
+      durationInFrames={EMOJI_DAILY_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={EMOJI_DAILY_DEFAULT_PROPS}
+      calculateMetadata={({ props }) => ({ durationInFrames: dailyDuration(props) })}
     />
   </>
 );

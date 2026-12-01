@@ -1,0 +1,17 @@
+{
+  "hook": "Ocho emojis que usas todos los días y casi nadie entiende",
+  "emojiKey": "clown",
+  "accentColor": "#ef7f2e",
+  "cards": [
+    { "label": "ROSA", "text": "amor, pero en serio", "emojiKey": "rose" },
+    { "label": "MANOS", "text": "por favor o gracias", "emojiKey": "pray" },
+    { "label": "UÑAS", "text": "actitud y elegancia", "emojiKey": "nails" },
+    { "label": "CALAVERA", "text": "me muero de risa", "emojiKey": "skull" },
+    { "label": "DERRITIÉNDOSE", "text": "no aguanto más", "emojiKey": "melt" },
+    { "label": "AL REVÉS", "text": "ironía de la buena", "emojiKey": "upside" },
+    { "label": "BLANCO", "text": "paz o recuerdo", "emojiKey": "heart_white" },
+    { "label": "MORADO", "text": "admiración total", "emojiKey": "heart_purple" }
+  ],
+  "closing": "Guarda esto para la próxima conversación",
+  "durationInFrames": 720
+}

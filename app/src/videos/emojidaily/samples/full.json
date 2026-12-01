@@ -1,0 +1,15 @@
+{
+  "hook": "¿Te mandan un corazón y no sabes qué significa?",
+  "emojiKey": "heart_red",
+  "accentColor": "#e8404f",
+  "cards": [
+    { "label": "ROJO", "text": "amor y romance", "emojiKey": "heart_red" },
+    { "label": "VERDE", "text": "no es celos", "emojiKey": "heart_green" },
+    { "label": "AZUL", "text": "confianza y calma", "emojiKey": "heart_blue" },
+    { "label": "MORADO", "text": "admiración y cariño", "emojiKey": "heart_purple" },
+    { "label": "NARANJA", "text": "ánimo, sin romance", "emojiKey": "heart_orange" },
+    { "label": "AMARILLO", "text": "amistad y alegría", "emojiKey": "heart_yellow" }
+  ],
+  "closing": "¿Cuál usas tú?",
+  "durationInFrames": 600
+}

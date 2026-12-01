@@ -37,7 +37,8 @@ RUN ln -s /opt/projects/fabula /opt/projects/bridge \
  && ln -s /opt/projects/fabula /opt/projects/emojidic \
  && ln -s /opt/projects/fabula /opt/projects/emojinegro \
  && ln -s /opt/projects/fabula /opt/projects/emojirona \
- && ln -s /opt/projects/fabula /opt/projects/emojiarm
+ && ln -s /opt/projects/fabula /opt/projects/emojiarm \
+ && ln -s /opt/projects/fabula /opt/projects/emojidaily
 
 # Bake the matching Chrome Headless Shell into the image (runtime has no network).
 # Remotion picks its download dir from the *cwd*: run the ensure step from /opt/worker,
