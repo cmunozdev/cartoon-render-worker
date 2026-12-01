@@ -286,7 +286,41 @@ def arr_arm(m, bars, prog, prog2, mel, mel2, r, cues):
             place(m, pan(I.glock(F(midi + 12), vel=0.11, r=r, dur=1.0), 0.20), t, 1.0)
 
 
-ARR = {"dic": arr_dic, "negro": arr_negro, "rosa": arr_rosa, "arm": arr_arm}
+def arr_daily(m, bars, prog, prog2, mel, mel2, r, cues):
+    """Dry and ticking, like a clock in a quiet room: two bass notes per bar, a pluck on 2 and 4,
+    quiet eighth-note brush ticks, a long vibes bed and a two-note music-box cell that answers itself.
+    No kick: the daily piece has to sit under a speaking voice without pushing it."""
+    for b in range(bars):
+        ch = prog[b] if b < 8 else prog2[(b - 8) % len(prog2)]
+        t0 = b * BAR
+        _vibes_bar(m, ch, t0, r, vel=0.11, dur=1.7, spread=0.12)
+        for bt, vel in ((0, 0.34), (2, 0.24)):
+            x = I.pluck(F(ch["root"] - 12), vel=vel, r=r, dur=0.70, bright=0.20)
+            place(m, pan(x, 0.0), t0 + bt * BEAT, 1.0)
+        # the tick: one pluck on the backbeat, always the same two strings
+        for bt, idx, vel in ((1, 1, 0.30), (3, 2, 0.26)):
+            x = I.pluck(F(ch["tones"][idx]), vel=vel, r=r, dur=0.30, bright=0.58)
+            place(m, pan(x, -0.26 if bt == 1 else 0.22), t0 + bt * BEAT, 1.0)
+        for i in range(8):
+            place(m, pan(I.brush(vel=0.024, r=r, dur=0.06, swish=True), 0.40), t0 + i * BEAT / 2 + 0.010, 1.0)
+        cues.append((t0, f"compás {b + 1}"))
+    for b in range(8):
+        for (bb, bt, d, midi) in mel:
+            if bb != b:
+                continue
+            t = b * BAR + bt * BEAT
+            place(m, pan(I.musicbox(F(midi), vel=0.46, r=r, dur=1.25), 0.08), t, 1.0)
+            place(m, pan(I.glock(F(midi + 12), vel=0.062, r=r, dur=0.95), 0.20), t, 1.0)
+    for b in range(8, bars):
+        for (bb, bt, d, midi) in mel2:
+            if bb != b - 8:
+                continue
+            t = b * BAR + bt * BEAT
+            place(m, pan(I.musicbox(F(midi - 12), vel=0.46, r=r, dur=1.5), -0.06), t, 1.0)
+            place(m, pan(I.glock(F(midi), vel=0.068, r=r, dur=0.95), 0.16), t, 1.0)
+
+
+ARR = {"dic": arr_dic, "negro": arr_negro, "rosa": arr_rosa, "arm": arr_arm, "daily": arr_daily}
 
 # Voicings shared by the four pieces. Roots sit in C3-C5 so `root - 12` lands in the 65-123 Hz bass
 # register; tones are written as the four notes the pluck arpeggio picks from.
