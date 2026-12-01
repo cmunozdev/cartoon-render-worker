@@ -7,19 +7,26 @@ All sound original: numpy/scipy synthesis (`templates/audio`: dsp, instruments, 
 - music ducked -4.0 dB while the narrator speaks (keyed from word times)
 - sample clipping: 0 samples over full scale
 
-## SFX events (peak dBFS at mix gain)
+## SFX events (own peak dBFS at mix gain, before overlap)
 
 | time s | frame | card | sound | peak dBFS |
 |---|---|---|---|---|
-| 2.400 | 72.0 | upside | whoosh + pop | -10.98 |
-| 4.900 | 147.0 | skull | whoosh + pop | -10.19 |
-| 7.800 | 234.0 | nails | whoosh + pop | -11.54 |
-| 10.700 | 321.0 | pray | whoosh + pop | -9.93 |
-| 13.567 | 407.0 | clown | whoosh + pop | -9.48 |
-| 16.267 | 488.0 | melt | whoosh + pop | -9.56 |
-| 18.567 | 557.0 | close | whoosh + pop | -6.20 |
-| 18.633 | 559.0 | close shake | low thump | -6.20 |
-| 18.587 | 557.6 | close | music-box sparkle | -6.20 |
+| 2.240 | 67.2 | upside | whoosh | -14.37 |
+| 2.408 | 72.2 | upside | pop | -8.37 |
+| 4.740 | 142.2 | skull | whoosh | -14.37 |
+| 4.908 | 147.2 | skull | pop | -8.37 |
+| 7.640 | 229.2 | nails | whoosh | -14.37 |
+| 7.808 | 234.2 | nails | pop | -8.37 |
+| 10.540 | 316.2 | pray | whoosh | -14.37 |
+| 10.708 | 321.2 | pray | pop | -8.37 |
+| 13.407 | 402.2 | clown | whoosh | -14.37 |
+| 13.575 | 407.2 | clown | pop | -8.37 |
+| 16.107 | 483.2 | melt | whoosh | -14.37 |
+| 16.275 | 488.2 | melt | pop | -8.37 |
+| 18.407 | 552.2 | close | whoosh | -14.37 |
+| 18.575 | 557.2 | close | pop | -8.37 |
+| 18.633 | 559.0 | close shake | low thump | -5.37 |
+| 18.587 | 557.6 | close | music-box sparkle | -13.37 |
 
 ## Voice over bed (momentary, spoken windows only)
 

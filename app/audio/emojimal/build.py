@@ -237,20 +237,23 @@ def build_sfx(vpeak):
         cur = 20 * np.log10(np.abs(x).max() + 1e-12)
         return x * dbg(vpeak - db - cur)
 
+    def add(x, db, t, name, what):
+        """place one event and record its own peak (not the overlap's), so the cue sheet is honest"""
+        y = at_peak(x, db)
+        place(s, y, t, 1.0)
+        E.append((t, name, what, 20 * np.log10(np.abs(y).max() + 1e-12)))
+
     for name, fr in CUTS:
         t = fr / FPS
         # whoosh into the cut, pop on it: the pop is the same gesture as video 1, a different colour
         w = G.whoosh(0.38, r, peak=0.15, f_lo=420, f_hi=2800, width=0.85, tail=0.22, air=0.20)
-        place(s, at_peak(w, 14.0), max(0.0, t - 0.16), 1.0)
+        add(w, 14.0, max(0.0, t - 0.16), name, "whoosh")
         p = pop(r) if name != "close" else pop(r, 760, 240, 0.18)
-        place(s, at_peak(p, 8.0), t + 0.008, 1.0)
-        E.append((t, name, "whoosh + pop"))
+        add(p, 8.0, t + 0.008, name, "pop")
         if name == "close":
             # the three-beat shake starts 2 frames into the closer: hit it once, hard and low
-            place(s, at_peak(thump(r), 5.0), t + 2 / FPS, 1.0)
-            E.append((t + 2 / FPS, "close shake", "low thump"))
-            place(s, at_peak(sparkle(r), 13.0), t + 0.02, 1.0)
-            E.append((t + 0.02, "close", "music-box sparkle"))
+            add(thump(r), 5.0, t + 2 / FPS, "close shake", "low thump")
+            add(sparkle(r), 13.0, t + 0.02, "close", "music-box sparkle")
     return s, E
 
 
@@ -341,11 +344,7 @@ def main():
     for name, a, b, voiced, p10, med in rows:
         log(f"section {name:<7} {a:5.2f}-{b:5.2f}s voiced {voiced:4.1f}s  voice-bed p10 {p10:5.1f} dB  median {med:5.1f} dB")
 
-    ev = []
-    for t, name, what in E:
-        a, b = ns(t), min(N, ns(t + 0.5))
-        seg = gs[:, a:b]
-        ev.append((t, name, what, 20 * np.log10(np.abs(seg).max() + 1e-12)))
+    ev = [(t, name, what, pk) for t, name, what, pk in E]
     for e in ev:
         log(f"sfx {e[0]:6.3f}s {e[1]:<12} {e[2]:<22} peak {e[3]:6.2f} dBFS")
 
@@ -360,7 +359,7 @@ def main():
          f"({stats['sfx_minus_voice']:+.2f} LU vs voice)",
          f"- music ducked {DUCK_DB:+.1f} dB while the narrator speaks (keyed from word times)",
          f"- sample clipping: {stats['clip']} samples over full scale", "",
-         "## SFX events (peak dBFS at mix gain)", "",
+         "## SFX events (own peak dBFS at mix gain, before overlap)", "",
          "| time s | frame | card | sound | peak dBFS |", "|---|---|---|---|---|"]
     for t, name, what, pk in ev:
         L.append(f"| {t:.3f} | {t * FPS:.1f} | {name} | {what} | {pk:.2f} |")
