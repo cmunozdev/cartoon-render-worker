@@ -29,10 +29,15 @@ COPY app/README.md ./README.md
 COPY app/audio ./audio
 
 # the worker addresses this app by project name 'fabula'; keep 'bridge' working for old jobs,
-# and 'emojihearts' / 'emojimal' (same app, different compositions) as aliases
+# and 'emojihearts' / 'emojimal' / 'emojidic' / 'emojinegro' / 'emojirona' / 'emojiarm'
+# (same app, different compositions) as aliases
 RUN ln -s /opt/projects/fabula /opt/projects/bridge \
  && ln -s /opt/projects/fabula /opt/projects/emojihearts \
- && ln -s /opt/projects/fabula /opt/projects/emojimal
+ && ln -s /opt/projects/fabula /opt/projects/emojimal \
+ && ln -s /opt/projects/fabula /opt/projects/emojidic \
+ && ln -s /opt/projects/fabula /opt/projects/emojinegro \
+ && ln -s /opt/projects/fabula /opt/projects/emojirona \
+ && ln -s /opt/projects/fabula /opt/projects/emojiarm
 
 # Bake the matching Chrome Headless Shell into the image (runtime has no network).
 # Remotion picks its download dir from the *cwd*: run the ensure step from /opt/worker,

@@ -6,6 +6,10 @@ import { FabulaShort, FABULA_FRAMES } from "./videos/fabula/Fabula";
 import { CuervoShort, CUERVO_FRAMES } from "./videos/cuervo/Cuervo";
 import { EmojiHeartsShort, EMOJIHEARTS_FRAMES } from "./videos/emojihearts/EmojiHeartsShort";
 import { EmojiMalShort, EMOJIMAL_FRAMES } from "./videos/emojimal/EmojiMalShort";
+import { EmojiRosaShort, EMOJIROSA_FRAMES } from "./videos/emojirona/EmojiRosaShort";
+import { EmojiNegroShort, EMOJINEGRO_FRAMES } from "./videos/emojinegro/EmojiNegroShort";
+import { EmojiDicShort, EMOJIDIC_FRAMES } from "./videos/emojidic/EmojiDicShort";
+import { EmojiAmorShort, EMOJIARM_FRAMES } from "./videos/emojiarm/EmojiAmorShort";
 
 /**
  * Compositions:
@@ -55,6 +59,38 @@ export const RemotionRoot: React.FC = () => (
       id="EmojiMalShort"
       component={EmojiMalShort}
       durationInFrames={EMOJIMAL_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="EmojiDicShort"
+      component={EmojiDicShort}
+      durationInFrames={EMOJIDIC_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="EmojiNegroShort"
+      component={EmojiNegroShort}
+      durationInFrames={EMOJINEGRO_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="EmojiRosaShort"
+      component={EmojiRosaShort}
+      durationInFrames={EMOJIROSA_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="EmojiAmorShort"
+      component={EmojiAmorShort}
+      durationInFrames={EMOJIARM_FRAMES}
       fps={30}
       width={1080}
       height={1920}
