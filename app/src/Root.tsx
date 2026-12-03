@@ -5,6 +5,7 @@ import { FoxSheet } from "./videos/fabula/foxsheet";
 import { FabulaShort, FABULA_FRAMES } from "./videos/fabula/Fabula";
 import { CuervoShort, CUERVO_FRAMES } from "./videos/cuervo/Cuervo";
 import { GatoShort, GATO_FRAMES } from "./videos/gato/Gato";
+import { RatonShort, RATON_FRAMES } from "./videos/raton/Raton";
 import { EmojiHeartsShort, EMOJIHEARTS_FRAMES } from "./videos/emojihearts/EmojiHeartsShort";
 import { EmojiMalShort, EMOJIMAL_FRAMES } from "./videos/emojimal/EmojiMalShort";
 import { EmojiRosaShort, EMOJIROSA_FRAMES } from "./videos/emojirona/EmojiRosaShort";
@@ -53,6 +54,14 @@ export const RemotionRoot: React.FC = () => (
       id="GatoShort"
       component={GatoShort}
       durationInFrames={GATO_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="RatonShort"
+      component={RatonShort}
+      durationInFrames={RATON_FRAMES}
       fps={30}
       width={1080}
       height={1920}
