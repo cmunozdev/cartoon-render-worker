@@ -1,0 +1,15 @@
+{
+  "hook": "Este emoji no dice\n«me muero de risa».",
+  "emojiKey": "laugh",
+  "accentColor": "#f2c235",
+  "cards": [
+    { "label": "DATO · OXFORD", "text": "Palabra del año 2015", "emojiKey": "laugh" },
+    { "label": "DATO · EMOJIPEDIA", "text": "El más usado del mundo, 2011-2021", "emojiKey": "laugh" },
+    { "label": "TENSIÓN GENERACIONAL", "text": "Según CNN, la Gen Z lo ve de viejos", "emojiKey": "laugh" },
+    { "label": "EL REEMPLAZO", "text": "La calavera dice «me muero de risa»", "emojiKey": "skull" }
+  ],
+  "closing": "¿Tú todavía lo mandas\no ya usas la calavera?",
+  "durationInFrames": 608,
+  "cardStarts": [144, 242, 387, 487],
+  "closeStart": 540
+}
