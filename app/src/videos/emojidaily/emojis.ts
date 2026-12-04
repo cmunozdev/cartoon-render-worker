@@ -502,6 +502,28 @@ const rose = (p: Pen) => {
   roseBloom(p);
 };
 
+// ---------------------------------------------------------------- 7. face with tears of joy (2026-12-04)
+/** the laughing-crying face: squeezed eyes, a mouth wide open, two tears flying out of the corners */
+const laugh = (p: Pen) => {
+  face(p);
+  // eyes shut by the laugh: an upward arc each, heavy enough to read at 70 px
+  p.arc(388, 430, 64, 46, 196, 344, 22);
+  p.arc(612, 430, 64, 46, 196, 344, 22);
+  // the mouth: a wide dark oval, tilted a hair so the face keeps the house wobble
+  p.poly(ellipsePts(500, 664, 158, 132, -4), INK, 0);
+  // tongue inside the mouth, bottom left of the dark
+  p.poly(ellipsePts(516, 726, 92, 48, -8), "#c1314a", 0);
+  // two tears, thrown out and down from the outer corners of the eyes
+  const tear = (mirror: boolean): P2[] => {
+    const pts = spline([[332, 470], [300, 520], [276, 578], [280, 622], [312, 646], [346, 626], [348, 582], [340, 520]], 9);
+    return mirror ? pts.map(([x, y]) => [1000 - x, y] as P2) : pts;
+  };
+  for (const m of [false, true]) {
+    p.shadedFill(tear(m), "#5fb8e8", "#3a8fc0", LIGHT, 90, 0.34);
+    p.poly(tear(m), null, 11);
+  }
+};
+
 // ---------------------------------------------------------------- generic fallback
 /** a cream sticker with a hand-drawn "?": readable at 70 px and obviously not a real emoji */
 const generic = (p: Pen) => {
@@ -539,6 +561,7 @@ export const EMOJI_CATALOG: Record<string, EmojiSpec> = {
   heart_purple: { key: "heart_purple", name: "CORAZÓN MORADO",  accent: "#9463cf", draw: heart("purple") },
   heart_white:  { key: "heart_white",  name: "CORAZÓN BLANCO",  accent: "#d8c8ae", draw: heart("white") },
   rose:         { key: "rose",         name: "ROSA",            accent: "#cf3346", draw: rose },
+  laugh:        { key: "laugh",        name: "RISA LLORANDO",   accent: "#f2c235", draw: laugh },
   generic:      { key: "generic",      name: "EMOJI GENÉRICO",  accent: "#d9a441", draw: generic },
 };
 
