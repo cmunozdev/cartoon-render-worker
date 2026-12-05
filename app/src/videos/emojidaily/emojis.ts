@@ -524,6 +524,27 @@ const laugh = (p: Pen) => {
   }
 };
 
+// ---------------------------------------------------------------- 8. eyes (2026-12-05)
+/** 👀: two wide-open eyeballs with brown irises pushed to the left, the sideways glance of the emoji */
+const eyes = (p: Pen) => {
+  const WHITE = "#fdf7ea";
+  const WHITE_DARK = "#ddcdb2";
+  const IRIS = "#8a5227";
+  const IRIS_DARK = "#5d3013";
+  for (const cx of [330, 670]) {
+    const cy = 512;
+    p.shadedFill(ellipsePts(cx, cy, 150, 168, 0, 72), WHITE, WHITE_DARK, LIGHT, 168, 0.40);
+    p.poly(ellipsePts(cx, cy, 150, 168, 0, 72), null, 15);
+    // the iris slides left on both eyes: that is the "sideways glance" of the real emoji
+    p.shadedFill(ellipsePts(cx - 34, cy, 96, 100, 0, 60), IRIS, IRIS_DARK, LIGHT, 100, 0.36);
+    p.poly(ellipsePts(cx - 34, cy, 96, 100, 0, 60), null, 10);
+    p.ell(cx - 38, cy + 4, 46, 50, INK, 0);
+    p.dot(cx - 62, cy - 44, 19, WHITE);
+    // a heavy upper lid so the eye reads "open" and not like a ball at 200 px
+    p.arc(cx, cy, 150, 168, 208, 332, 17);
+  }
+};
+
 // ---------------------------------------------------------------- generic fallback
 /** a cream sticker with a hand-drawn "?": readable at 70 px and obviously not a real emoji */
 const generic = (p: Pen) => {
@@ -562,6 +583,7 @@ export const EMOJI_CATALOG: Record<string, EmojiSpec> = {
   heart_white:  { key: "heart_white",  name: "CORAZÓN BLANCO",  accent: "#d8c8ae", draw: heart("white") },
   rose:         { key: "rose",         name: "ROSA",            accent: "#cf3346", draw: rose },
   laugh:        { key: "laugh",        name: "RISA LLORANDO",   accent: "#f2c235", draw: laugh },
+  eyes:         { key: "eyes",         name: "OJOS",            accent: "#5b7fc7", draw: eyes },
   generic:      { key: "generic",      name: "EMOJI GENÉRICO",  accent: "#d9a441", draw: generic },
 };
 
