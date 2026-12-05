@@ -10,7 +10,6 @@ import { RatonShort, RATON_FRAMES } from "./videos/raton/Raton";
 import { AsambleaShort, ASAMBLEA_FRAMES } from "./videos/asamblea/Asamblea";
 import { ViejoShort, VIEJO_FRAMES } from "./videos/viejo/Viejo";
 import { CatPoseSheet } from "./videos/viejo/catsheet";
-import { EmojiShort, EMOJI_FRAMES } from "./videos/emoji/EmojiShort";
 import { EmojiHeartsShort, EMOJIHEARTS_FRAMES } from "./videos/emojihearts/EmojiHeartsShort";
 import { EmojiMalShort, EMOJIMAL_FRAMES } from "./videos/emojimal/EmojiMalShort";
 import { EmojiRosaShort, EMOJIROSA_FRAMES } from "./videos/emojirona/EmojiRosaShort";
@@ -32,7 +31,7 @@ import { EmojiThumbMal } from "./videos/emojimal/thumb_mal";
  *   FabulaShort  - "La zorra y las uvas", 1080x1920, 30 fps, 1139 frames = 37.967 s (voice 37.941 s).
  *   CuervoShort  - "La zorra y el cuervo", 1080x1920, 30 fps, 1144 frames = 38.133 s (voice 38.127 s).
  *   FoxSheet     - local pose sheet of the fox card (drawing check only).
- *   EmojiShort   - "corazón vendado" niche test, 1080x1920, 30 fps, 300 frames = 10 s, silent.
+ *   ViejoShort   - "El gato y el ratón viejo", 1080x1920, 30 fps, 1064 frames = 35.467 s (voice 35.48 s).
  *   EmojiHeartsShort - "los corazones de WhatsApp por color", 1080x1920, 30 fps, 504 frames = 16.8 s, silent.
  *   EmojiMalShort - "emojis que usas mal todos los días", 1080x1920, 30 fps, 592 frames = 19.733 s, silent.
  *   EmojiAmorShort - "emojis de amor según lo que sientes", 1080x1920, 30 fps, 486 frames = 16.2 s, silent.
@@ -98,14 +97,6 @@ export const RemotionRoot: React.FC = () => (
     />
     <Composition id="CrowSheet" component={CrowSheet} durationInFrames={30} fps={30} width={1080} height={1920} />
     <Composition id="CatPoseSheet" component={CatPoseSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
-    <Composition
-      id="EmojiShort"
-      component={EmojiShort}
-      durationInFrames={EMOJI_FRAMES}
-      fps={30}
-      width={1080}
-      height={1920}
-    />
     <Composition
       id="EmojiHeartsShort"
       component={EmojiHeartsShort}
