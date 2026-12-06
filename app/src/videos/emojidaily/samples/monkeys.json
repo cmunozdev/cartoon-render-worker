@@ -1,0 +1,15 @@
+{
+  "hook": "Los tres monos que mandas por WhatsApp\nno son un meme: vienen de Japón.",
+  "emojiKey": "monkey_see",
+  "accentColor": "#a9713f",
+  "cards": [
+    { "label": "EL ORIGEN", "text": "Santuario Tōshō-gū, Nikkō, 1636", "emojiKey": "monkey_see" },
+    { "label": "LOS TRES NOMBRES", "text": "Mizaru, Kikazaru, Iwazaru", "emojiKey": "monkey_hear" },
+    { "label": "DATO · UNICODE", "text": "Aprobados en 2010 (Unicode 6.0)", "emojiKey": "monkey_say" },
+    { "label": "EL JUEGO DE PALABRAS", "text": "«-zaru» niega; suena a «saru», mono", "emojiKey": "monkey_see" }
+  ],
+  "closing": "¿Cuál usas más?",
+  "durationInFrames": 511,
+  "cardStarts": [109, 182, 312, 361],
+  "closeStart": 483
+}

@@ -28,6 +28,13 @@ const RED_DARK = "#b32a3f";
 const HAIR = "#ef7f2e";
 const HAIR_DARK = "#c65a17";
 const BLUSH = "#f3a3a8";
+const MONKEY = "#a9713f";
+const MONKEY_DARK = "#7b4c25";
+const MONKEY_LIGHT = "#c78e57";
+const TAN = "#f2d7ae";
+const TAN_DARK = "#cfa87a";
+const HAND = "#e7c69b";
+const HAND_DARK = "#bb9163";
 
 // ---------------------------------------------------------------- shared geometry
 /** closed Catmull-Rom through the control points: the organic silhouette of every drawn shape */
@@ -545,6 +552,85 @@ const eyes = (p: Pen) => {
   }
 };
 
+// ---------------------------------------------------------------- 9. the three wise monkeys (2026-12-06)
+/** brown monkey head with the tan face patch of the set: ears, muzzle, nostrils and a smile */
+const monkeyHead = (p: Pen) => {
+  // ears first, they sit behind the head
+  for (const [cx, cy] of [[218, 470], [782, 470]] as P2[]) {
+    p.shadedFill(ellipsePts(cx, cy, 110, 118, 0, 56), MONKEY, MONKEY_DARK, LIGHT, 118, 0.40);
+    p.poly(ellipsePts(cx, cy, 110, 118, 0, 56), null, 14);
+    p.shadedFill(ellipsePts(cx, cy, 60, 66, 0, 48), TAN, TAN_DARK, LIGHT, 66, 0.34);
+    p.poly(ellipsePts(cx, cy, 60, 66, 0, 48), null, 10);
+  }
+  const head = facePts(500, 500, 346, 338, 1.4);
+  p.shadedFill(head, MONKEY, MONKEY_DARK, LIGHT, 338, 0.42);
+  p.poly(head, null, 15);
+  // a thin moon of light on the rim keeps the brown from reading flat at 200 px
+  p.arc(500, 500, 300, 296, 200, 262, 13, MONKEY_LIGHT);
+  // the tan face patch: eyes and muzzle live inside it, as in the real emoji
+  const patch = spline([
+    [500, 232], [612, 250], [690, 322], [716, 432], [698, 560], [646, 678],
+    [558, 740], [500, 750], [442, 740], [354, 678], [302, 560], [284, 432], [310, 322], [388, 250],
+  ], 10);
+  p.shadedFill(patch, TAN, TAN_DARK, LIGHT, 300, 0.34);
+  p.poly(patch, null, 12);
+  // eyes: two dark ovals with a glint, big enough to survive the thumbnail
+  for (const cx of [404, 596]) {
+    p.ell(cx, 452, 38, 46, INK, 0);
+    p.dot(cx - 11, 434, 12, "#fdf7ea");
+  }
+  // nostrils + smile
+  p.ell(474, 604, 15, 20, INK, 0);
+  p.ell(526, 604, 15, 20, INK, 0);
+  p.arc(500, 636, 92, 60, 24, 156, 16);
+};
+
+/** a flat paw with three finger pads: the hand that covers the feature of each monkey */
+const paw = (p: Pen, cx: number, cy: number, rx: number, ry: number, deg: number) => {
+  const a = rad(deg), c = Math.cos(a), s = Math.sin(a);
+  const T = (x: number, y: number): P2 => [cx + x * c - y * s, cy + x * s + y * c];
+  const blob = (sx: number, sy: number, ox: number, oy: number, n = 56): P2[] => {
+    const out: P2[] = [];
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2;
+      const w = 1 + 0.035 * Math.cos(3 * t + 0.7);
+      out.push(T(ox + Math.cos(t) * sx * w, oy + Math.sin(t) * sy * w));
+    }
+    return out;
+  };
+  // palm first, then the three finger pads that break the top edge into knuckles
+  const palm = blob(rx, ry, 0, 0);
+  p.shadedFill(palm, HAND, HAND_DARK, LIGHT, ry, 0.40);
+  p.poly(palm, null, 15);
+  for (const k of [-0.66, 0, 0.66]) {
+    const pad = blob(rx * 0.29, ry * 0.30, k * rx * 0.74, -ry * 0.58, 40);
+    p.shadedFill(pad, HAND, HAND_DARK, LIGHT, ry * 0.30, 0.34);
+    p.poly(pad, null, 12);
+  }
+  // crease where the fingers fold over the palm
+  p.stroke([T(-rx * 0.84, -ry * 0.2), T(0, -ry * 0.28), T(rx * 0.84, -ry * 0.16)], 9, HAND_DARK);
+};
+
+/** 🙈 Mizaru: hands over the eyes */
+const monkeySee = (p: Pen) => {
+  monkeyHead(p);
+  paw(p, 392, 466, 104, 118, -24);
+  paw(p, 608, 466, 104, 118, 24);
+};
+
+/** 🙉 Kikazaru: hands over the ears, the face stays open */
+const monkeyHear = (p: Pen) => {
+  monkeyHead(p);
+  paw(p, 214, 468, 116, 132, -8);
+  paw(p, 786, 468, 116, 132, 8);
+};
+
+/** 🙊 Iwazaru: one hand over the mouth */
+const monkeySay = (p: Pen) => {
+  monkeyHead(p);
+  paw(p, 500, 668, 158, 132, 4);
+};
+
 // ---------------------------------------------------------------- generic fallback
 /** a cream sticker with a hand-drawn "?": readable at 70 px and obviously not a real emoji */
 const generic = (p: Pen) => {
@@ -584,6 +670,9 @@ export const EMOJI_CATALOG: Record<string, EmojiSpec> = {
   rose:         { key: "rose",         name: "ROSA",            accent: "#cf3346", draw: rose },
   laugh:        { key: "laugh",        name: "RISA LLORANDO",   accent: "#f2c235", draw: laugh },
   eyes:         { key: "eyes",         name: "OJOS",            accent: "#5b7fc7", draw: eyes },
+  monkey_see:   { key: "monkey_see",   name: "MONO NO VE",      accent: "#a9713f", draw: monkeySee },
+  monkey_hear:  { key: "monkey_hear",  name: "MONO NO OYE",     accent: "#a9713f", draw: monkeyHear },
+  monkey_say:   { key: "monkey_say",   name: "MONO NO HABLA",   accent: "#a9713f", draw: monkeySay },
   generic:      { key: "generic",      name: "EMOJI GENÉRICO",  accent: "#d9a441", draw: generic },
 };
 
