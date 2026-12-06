@@ -8,6 +8,7 @@ import { GatoShort, GATO_FRAMES } from "./videos/gato/Gato";
 import { RatonShort, RATON_FRAMES } from "./videos/raton/Raton";
 import { AsambleaShort, ASAMBLEA_FRAMES } from "./videos/asamblea/Asamblea";
 import { ViejoShort, VIEJO_FRAMES } from "./videos/viejo/Viejo";
+import { RatonGatoShort, RATONGATO_FRAMES } from "./videos/ratongato/RatonGato";
 import { CatPoseSheet } from "./videos/viejo/catsheet";
 import { EmojiHeartsShort, EMOJIHEARTS_FRAMES } from "./videos/emojihearts/EmojiHeartsShort";
 import { EmojiMalShort, EMOJIMAL_FRAMES } from "./videos/emojimal/EmojiMalShort";
@@ -87,6 +88,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition id="CatPoseSheet" component={CatPoseSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition
+      id="RatonGatoShort"
+      component={RatonGatoShort}
+      durationInFrames={RATONGATO_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="EmojiHeartsShort"
       component={EmojiHeartsShort}
