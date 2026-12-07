@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { FoxSheet } from "./videos/fabula/foxsheet";
 import { FabulaShort, FABULA_FRAMES } from "./videos/fabula/Fabula";
+import { ColaShort, COLA_FRAMES } from "./videos/cola/Cola";
 import { CuervoShort, CUERVO_FRAMES } from "./videos/cuervo/Cuervo";
 import { GatoShort, GATO_FRAMES } from "./videos/gato/Gato";
 import { RatonShort, RATON_FRAMES } from "./videos/raton/Raton";
@@ -50,6 +51,14 @@ export const RemotionRoot: React.FC = () => (
       id="CuervoShort"
       component={CuervoShort}
       durationInFrames={CUERVO_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="ColaShort"
+      component={ColaShort}
+      durationInFrames={COLA_FRAMES}
       fps={30}
       width={1080}
       height={1920}
