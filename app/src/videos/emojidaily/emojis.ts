@@ -631,6 +631,24 @@ const monkeySay = (p: Pen) => {
   paw(p, 500, 668, 158, 132, 4);
 };
 
+// ---------------------------------------------------------------- nazar amulet
+const NAZAR_BLUE = "#1f5fb8";
+const NAZAR_BLUE_DARK = "#123f85";
+const NAZAR_LIGHT = "#5aa8e8";
+const NAZAR_PALE = "#f7f2e4";
+
+/** 🧿 nazar: the blue glass bead of the Turkish evil-eye tradition, four concentric rings */
+const nazar = (p: Pen) => {
+  const bead = facePts(500, 500, 396, 396, 0.4);
+  p.shadedFill(bead, NAZAR_BLUE, NAZAR_BLUE_DARK, LIGHT, 396, 0.42);
+  p.poly(bead, null, 16);
+  p.ell(500, 500, 310, 310, NAZAR_PALE, 12);
+  p.ell(500, 500, 212, 212, NAZAR_LIGHT, 12);
+  p.ell(500, 500, 110, 110, INK, 10);
+  p.dot(452, 450, 24, "#dff0ff");
+  p.arc(500, 500, 352, 352, 202, 248, 14, "#8cc3f2");
+};
+
 // ---------------------------------------------------------------- generic fallback
 /** a cream sticker with a hand-drawn "?": readable at 70 px and obviously not a real emoji */
 const generic = (p: Pen) => {
@@ -673,6 +691,7 @@ export const EMOJI_CATALOG: Record<string, EmojiSpec> = {
   monkey_see:   { key: "monkey_see",   name: "MONO NO VE",      accent: "#a9713f", draw: monkeySee },
   monkey_hear:  { key: "monkey_hear",  name: "MONO NO OYE",     accent: "#a9713f", draw: monkeyHear },
   monkey_say:   { key: "monkey_say",   name: "MONO NO HABLA",   accent: "#a9713f", draw: monkeySay },
+  nazar:        { key: "nazar",        name: "OJO TURCO",      accent: "#1f5fb8", draw: nazar },
   generic:      { key: "generic",      name: "EMOJI GENÉRICO",  accent: "#d9a441", draw: generic },
 };
 
