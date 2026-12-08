@@ -649,6 +649,29 @@ const nazar = (p: Pen) => {
   p.arc(500, 500, 352, 352, 202, 248, 14, "#8cc3f2");
 };
 
+// ---------------------------------------------------------------- hundred points
+const HUNDRED = "#e63a34";
+const HUNDRED_LIGHT = "#f2705f";
+
+/** 💯: the red 100 of the school paper, underlined twice — drawn as three thick limbs */
+const hundred = (p: Pen) => {
+  p.ol = 16;
+  p.rot = [rad(-2.2), 500, 500];
+  // the "1": flag up to the shoulder, then the stem, one round-capped polyline
+  p.line([[150, 322], [262, 214], [262, 688]], HUNDRED, 90);
+  // the two zeros: a closed ellipse stroked thick reads as a ring with an ink rim
+  p.line(ellipsePts(472, 452, 112, 238, 0, 72), HUNDRED, 78);
+  p.line(ellipsePts(718, 452, 112, 238, 0, 72), HUNDRED, 78);
+  // the double underline that names the emoji, rising slightly to the right
+  p.line([[158, 808], [812, 756]], HUNDRED, 40);
+  p.line([[168, 874], [818, 824]], HUNDRED, 32);
+  // lit edges on the left of each digit keep the flat red from reading as a stamp
+  p.stroke([[196, 332], [246, 262], [234, 590]], 18, HUNDRED_LIGHT);
+  p.arc(472, 452, 112, 238, 188, 242, 16, HUNDRED_LIGHT);
+  p.arc(718, 452, 112, 238, 188, 242, 16, HUNDRED_LIGHT);
+  p.rot = null;
+};
+
 // ---------------------------------------------------------------- generic fallback
 /** a cream sticker with a hand-drawn "?": readable at 70 px and obviously not a real emoji */
 const generic = (p: Pen) => {
@@ -692,6 +715,7 @@ export const EMOJI_CATALOG: Record<string, EmojiSpec> = {
   monkey_hear:  { key: "monkey_hear",  name: "MONO NO OYE",     accent: "#a9713f", draw: monkeyHear },
   monkey_say:   { key: "monkey_say",   name: "MONO NO HABLA",   accent: "#a9713f", draw: monkeySay },
   nazar:        { key: "nazar",        name: "OJO TURCO",      accent: "#1f5fb8", draw: nazar },
+  hundred:      { key: "hundred",      name: "CIEN PUNTOS",    accent: "#e03a2f", draw: hundred },
   generic:      { key: "generic",      name: "EMOJI GENÉRICO",  accent: "#d9a441", draw: generic },
 };
 
