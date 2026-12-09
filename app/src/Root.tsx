@@ -5,6 +5,7 @@ import { FoxSheet } from "./videos/fabula/foxsheet";
 import { FabulaShort, FABULA_FRAMES } from "./videos/fabula/Fabula";
 import { ColaShort, COLA_FRAMES } from "./videos/cola/Cola";
 import { CiervoShort, CIERVO_FRAMES } from "./videos/ciervo/Ciervo";
+import { VinaShort, VINA_FRAMES } from "./videos/vina/Vina";
 import { CuervoShort, CUERVO_FRAMES } from "./videos/cuervo/Cuervo";
 import { GatoShort, GATO_FRAMES } from "./videos/gato/Gato";
 import { RatonShort, RATON_FRAMES } from "./videos/raton/Raton";
@@ -60,6 +61,14 @@ export const RemotionRoot: React.FC = () => (
       id="CiervoShort"
       component={CiervoShort}
       durationInFrames={CIERVO_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="VinaShort"
+      component={VinaShort}
+      durationInFrames={VINA_FRAMES}
       fps={30}
       width={1080}
       height={1920}
