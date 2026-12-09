@@ -672,6 +672,37 @@ const hundred = (p: Pen) => {
   p.rot = null;
 };
 
+// ---------------------------------------------------------------- peach
+const PEACH = "#f58f6b";
+const PEACH_DARK = "#d76a48";
+const PEACH_CREASE = "#bd5638";
+const LEAF = "#57a866";
+const LEAF_DARK = "#3d7b4a";
+const STEM = "#8a5a34";
+
+/** 🍑 peach: two soft lobes, the crease that gives it its name, stem and a single leaf */
+const peach = (p: Pen) => {
+  const body = spline([
+    [500, 300], [608, 306], [706, 356], [778, 462], [792, 588], [748, 700],
+    [652, 772], [540, 798], [460, 798], [348, 772], [252, 700], [208, 588],
+    [222, 462], [294, 356], [392, 306],
+  ], 9);
+  // stem first: it sits behind the fruit and the leaf
+  p.line([[470, 318], [500, 236], [536, 186]], STEM, 30);
+  p.shadedFill(body, PEACH, PEACH_DARK, LIGHT, 380, 0.42);
+  p.poly(body, null, 16);
+  // the cleft: one deep crease plus a thin echo on the left lobe
+  p.stroke(spline([[500, 322], [474, 430], [506, 540], [478, 664], [500, 782]], 10), 17, PEACH_CREASE);
+  p.stroke(spline([[404, 352], [382, 470], [400, 596]], 8), 9, PEACH_CREASE);
+  // lit rim on the upper left, the same tell every sticker in the set carries
+  p.arc(500, 560, 300, 268, 196, 244, 16, "#ffc0a0");
+  // leaf: one closed ellipse, a vein down the middle, tilted off the stem
+  const leaf = rotAll(ellipsePts(618, 236, 176, 68), -24, 618, 236);
+  p.shadedFill(leaf, LEAF, LEAF_DARK, LIGHT, 176, 0.4);
+  p.poly(leaf, null, 12);
+  p.stroke(rotAll([[470, 268], [640, 232], [790, 204]], -24, 618, 236), 8, LEAF_DARK);
+};
+
 // ---------------------------------------------------------------- generic fallback
 /** a cream sticker with a hand-drawn "?": readable at 70 px and obviously not a real emoji */
 const generic = (p: Pen) => {
@@ -716,6 +747,7 @@ export const EMOJI_CATALOG: Record<string, EmojiSpec> = {
   monkey_say:   { key: "monkey_say",   name: "MONO NO HABLA",   accent: "#a9713f", draw: monkeySay },
   nazar:        { key: "nazar",        name: "OJO TURCO",      accent: "#1f5fb8", draw: nazar },
   hundred:      { key: "hundred",      name: "CIEN PUNTOS",    accent: "#e03a2f", draw: hundred },
+  peach:        { key: "peach",        name: "MELOCOTÓN",      accent: "#ef7a4e", draw: peach },
   generic:      { key: "generic",      name: "EMOJI GENÉRICO",  accent: "#d9a441", draw: generic },
 };
 
