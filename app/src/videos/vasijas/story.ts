@@ -123,21 +123,21 @@ const S4a = (f: number) => P(f, -1.65, 1.00, 2.70, 0.02, 0.52, 0.42, 34, pushK(f
 const S4b = (f: number) => P(f, -1.30, 0.92, 2.40, 0.06, 0.50, 0.44, 32, pushK(f, 330, 0.0016));
 const S5a = (f: number) => P(f, 0.95, 1.00, 2.75, 0.22, 0.50, 0.66, 34, pushK(f, 368, 0.0012), -0.010);
 const S5b = (f: number) => P(f, 0.62, 0.92, 2.35, 0.24, 0.48, 0.64, 30, pushK(f, 398, 0.0018));
-const S6a = (f: number) => P(f, 0.72, 1.28, 1.95, 0.02, 1.02, 0.40, 29, pushK(f, 425, 0.0012));
-const S6b = (f: number) => P(f, 0.52, 1.22, 1.62, 0.04, 1.00, 0.42, 26, pushK(f, 462, 0.0018), 0.008);
-const S7a = (f: number) => P(f, 1.55, 1.30, 2.80, 0.10, 0.95, 0.35, 38, pushK(f, 495, 0.0012), -0.010);
-const S7b = (f: number) => P(f, 1.05, 1.22, 2.25, 0.06, 0.98, 0.38, 32, pushK(f, 540, 0.0016));
+const S6a = (f: number) => P(f, 0.62, 1.18, 2.35, 0.55, 0.99, 0.36, 30, pushK(f, 425, 0.0012));
+const S6b = (f: number) => P(f, 0.56, 1.12, 1.98, 0.56, 0.98, 0.36, 27, pushK(f, 462, 0.0018), 0.008);
+const S7a = (f: number) => P(f, 1.30, 1.26, 2.65, 0.55, 0.98, 0.36, 33, pushK(f, 495, 0.0012), -0.010);
+const S7b = (f: number) => P(f, 0.95, 1.18, 2.20, 0.56, 1.00, 0.36, 29, pushK(f, 540, 0.0016));
 const S8a = (f: number) => P(f, 0.05, 1.80, 6.20, -0.55, 0.80, 0.60, 44, pushK(f, 596, 0.0012), 0.010);
 const S8b = (f: number) => P(f, 0.02, 1.68, 5.60, -0.55, 0.78, 0.62, 42, pushK(f, 630, 0.0014));
 const S9a = (f: number) => P(f, 0.02, 1.48, 4.80, -0.55, 0.80, 0.62, 40, pushK(f, 668, 0.0012), -0.010);
 const S9b = (f: number) => P(f, -0.05, 1.40, 4.30, -0.58, 0.82, 0.64, 36, pushK(f, 700, 0.0015));
-const S10a = (f: number) => P(f, 1.25, 1.28, 2.55, 0.05, 0.98, 0.40, 34, pushK(f, 735, 0.0012));
-const S10b = (f: number) => P(f, 0.85, 1.18, 2.05, -0.35, 0.95, 0.30, 27, pushK(f, 762, 0.0018), 0.008);
+const S10a = (f: number) => P(f, 1.20, 1.22, 2.50, 0.45, 1.00, 0.35, 32, pushK(f, 735, 0.0012));
+const S10b = (f: number) => P(f, 0.90, 1.15, 2.10, 0.40, 1.00, 0.32, 27, pushK(f, 762, 0.0018), 0.008);
 // the reveal: from the village end, looking back down the path (no character on stage)
 const S11a = (f: number) => dolly([2.40, 2.30, 5.30], [-3.90, 0.50, -0.30], pushK(f, 800, 0.0010), { fov: 46, roll: 0.008 });
 const S11b = (f: number) => dolly([0.20, 1.95, 4.40], [-5.40, 0.45, -0.40], pushK(f, 862, 0.0012), { fov: 44, roll: -0.006 });
-const S12a = (f: number) => P(f, 0.60, 1.30, 1.85, 0.02, 1.02, 0.44, 27, pushK(f, 935, 0.0012), 0.008);
-const S12b = (f: number) => P(f, 0.42, 1.24, 1.52, 0.02, 1.00, 0.46, 24, pushK(f, 975, 0.0016));
+const S12a = (f: number) => P(f, 0.72, 1.20, 2.20, 0.55, 1.00, 0.38, 28, pushK(f, 935, 0.0012), 0.008);
+const S12b = (f: number) => P(f, 0.62, 1.14, 1.88, 0.55, 0.99, 0.38, 25, pushK(f, 975, 0.0016));
 const S13a = (f: number) => dolly([3.10, 1.75, 6.40], [-2.20, 1.15, 1.60], pushK(f, 1035, 0.0009), { fov: 44, roll: 0.006 });
 const S13b = (f: number) => dolly([1.20, 1.55, 5.10], [-2.80, 1.20, 1.65], pushK(f, 1110, 0.0011), { fov: 42, roll: -0.006 });
 
@@ -182,7 +182,7 @@ export const keyEnd = (id: number, f: number) => {
 
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
-const torEyes = (t: number): V3 => [torX(t) + 0.22, 1.02, 0.42];
+const torEyes = (t: number): V3 => [torX(t) + 0.55, 1.00, 0.36];
 const nearJar = (t: number): V3 => [torX(t) + JAR_NEAR[0], JAR_NEAR[1], JAR_NEAR[2]];
 const farJar = (t: number): V3 => [torX(t) + JAR_FAR[0], JAR_FAR[1], JAR_FAR[2]];
 export const DOF: Dof[] = [
